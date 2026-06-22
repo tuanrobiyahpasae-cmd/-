@@ -1,0 +1,6 @@
+{
+  "name": "ฮีลใจ Healjai",
+  "description": "แอปพื้นที่ปลอดภัยสำหรับดูแลสุขภาพจิตของวัยรุ่น วัยเรียน วัยทำงาน และคนว่างงาน ในพื้นที่มุสลิมภาคใต้ของประเทศไทย",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

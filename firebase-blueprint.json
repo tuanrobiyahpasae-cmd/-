@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "MoodLog": {
+      "title": "MoodLog",
+      "description": "Daily mood checks of the user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner userId of the log" },
+        "username": { "type": "string", "description": "Optional name / nickname" },
+        "mood": { "type": "string", "enum": ["😊 ดี", "😐 เฉย ๆ", "😢 เศร้า", "😣 เครียด"], "description": "Today's mood" },
+        "note": { "type": "string", "description": "Optional diary note from user" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of creation" }
+      },
+      "required": ["userId", "mood", "createdAt"]
+    },
+    "ProblemTree": {
+      "title": "ProblemTree",
+      "description": "User problem logging by area",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner userId" },
+        "category": { "type": "string", "enum": ["การเรียน", "การเงิน", "ความสัมพันธ์", "ความเครียดสะสม"], "description": "Problem tree category" },
+        "problemStatement": { "type": "string", "description": "What is the primary problem" },
+        "rootCauses": { "type": "string", "description": "The root causes of this problem" },
+        "effects": { "type": "string", "description": "The symptoms / effects of this problem" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["userId", "category", "problemStatement", "createdAt"]
+    },
+    "AssessmentLog": {
+      "title": "AssessmentLog",
+      "description": "Mental health screening evaluations (2Q, 9Q, 8Q, ST-5)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner userId" },
+        "username": { "type": "string", "description": "Optional user's nickname" },
+        "assessmentType": { "type": "string", "enum": ["2Q", "9Q", "8Q", "ST-5"], "description": "Self-assessment type" },
+        "score": { "type": "integer", "description": "Numeric sum of scores" },
+        "resultStatus": { "type": "string", "description": "Friendly evaluation label (e.g. ปลอดภัย, ควรเฝ้าระวัง, เสี่ยงสูง)" },
+        "fullAnswers": { "type": "string", "description": "Serialized full answers or comments" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp" }
+      },
+      "required": ["userId", "assessmentType", "score", "resultStatus", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Healjai private chats with AI Counselor",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "User identifier" },
+        "messages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Serialized chat list"
+        },
+        "lastMessageText": { "type": "string", "description": "Last message summary" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update" }
+      },
+      "required": ["userId", "messages", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/moodLogs/{moodLogId}": {
+      "schema": "MoodLog",
+      "description": "A collection of users' daily checked emotions"
+    },
+    "/problemTrees/{problemTreeId}": {
+      "schema": "ProblemTree",
+      "description": "Collection of problem trees detailing roots and symptoms"
+    },
+    "/assessmentLogs/{assessmentId}": {
+      "schema": "AssessmentLog",
+      "description": "Collection of clinical mental health assessments (2Q, 9Q, 8Q, ST-5)"
+    },
+    "/chatSessions/{chatId}": {
+      "schema": "ChatSession",
+      "description": "Active conversational AI support chats for teenagers"
+    }
+  }
+}
